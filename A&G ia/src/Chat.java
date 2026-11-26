@@ -1,58 +1,3 @@
-import java.util.ArrayList;
-
-public class Chat extends Item {
-	private int qtdmensagens;
-	private ArrayList<Mensagem> conversa;
-	
-	
-	public Chat(int qtdmensagens, ArrayList<Mensagem> conversa) {
-		super();
-		this.setQtdmensagens(qtdmensagens);
-		this.setConversa(conversa);
-	}
-	
-	@Override
-	void criar() {
-		// TODO Auto-generated method stub
-	}
-
-	@Override
-	void excluir() {
-		// TODO Auto-generated method stub	
-	}
-
-	@Override
-	void renomear() {
-		// TODO Auto-generated method stub
-	}
-	
-	void busca() {
-	}
-	
-	void adicionarMensagem(Mensagem novaMensagem) {
-		
-	}
-
-	public int getQtdmensagens() {
-		return qtdmensagens;
-	}
-
-	public void setQtdmensagens(int qtdmensagens) {
-		this.qtdmensagens = qtdmensagens;
-	}
-
-	public ArrayList<Mensagem> getConversa() {
-		return conversa;
-	}
-
-	public void setConversa(ArrayList<Mensagem> conversa) {
-		this.conversa = conversa;
-	}
- 
-}
-
-
-//Modificações
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
@@ -82,7 +27,7 @@ public class Chat extends Item {
 		this.nome = novoNome;
 	}
 
-	boolean busca(String palavra) {
+	public boolean busca(String palavra) {
 		for (Mensagem m : conversa) {
 			if (m.getConteudo().toLowerCase().contains(palavra.toLowerCase())) {
 				return true;
@@ -91,7 +36,7 @@ public class Chat extends Item {
 		return false;
 	}
 
-	void adicionarMensagem(Mensagem novaMensagem) {
+	public void adicionarMensagem(Mensagem novaMensagem) {
 		conversa.add(novaMensagem);
 		qtdmensagens = conversa.size();
 	}
@@ -109,6 +54,33 @@ public class Chat extends Item {
 	}
 
 	public void setConversa(ArrayList<Mensagem> conversa) {
-		this.conversa = conversa;
+	    this.conversa = conversa;
+	    atualizarQuantidade();
+	}
+	
+	public void atualizarQuantidade() {
+	    qtdmensagens = conversa.size();
+	}
+	
+	public void listarMensagens() {
+	    if (conversa.isEmpty()) {
+	        System.out.println("Nenhuma mensagem encontrada.");
+	        return;
+	    }
+
+	    for (Mensagem m : conversa) {
+	        System.out.println(m.getRemetente() + ": "
+	                + m.getConteudo());
+	    }  
+	}
+	
+	public void removerMensagem(Mensagem mensagem) {
+	    if (conversa.remove(mensagem)) {
+	        qtdmensagens = conversa.size();
+	        System.out.println("Mensagem removida!");
+	    } else {
+	        System.out.println("Mensagem não encontrada.");
+	    }
 	}
 }
+
