@@ -1,38 +1,5 @@
 import java.time.LocalDateTime;
 
-public class Imagem implements Geravel{
-	private String formato;
-	private LocalDateTime dataCriacao;
-	
-	@Override
-	public String gerar() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public String getFormato() {
-		return formato;
-	}
-
-	public void setFormato(String formato) {
-		this.formato = formato;
-	}
-
-	public LocalDateTime getDataCriacao() {
-		return dataCriacao;
-	}
-
-	public void setDataCriacao(LocalDateTime dataCriacao) {
-		this.dataCriacao = dataCriacao;
-	}
-	
-	
-}
-
-
-// Modificações
-import java.time.LocalDateTime;
-
 public class Imagem implements Geravel {
 	private String formato;
 	private String descricao;
@@ -43,9 +10,16 @@ public class Imagem implements Geravel {
 		this.formato = "PNG";
 		this.dataCriacao = LocalDateTime.now();
 	}
+
 	@Override
 	public String gerar() {
-		return "[Imagem " + formato + " gerada a partir de: \"" + descricao + "\"]";
+	    if (descricao == null || descricao.trim().isEmpty()) {
+	        return "Descrição da imagem inválida.";
+	    }
+
+	    return "[Imagem " + formato
+	            + " gerada a partir de: \""
+	            + descricao + "\"]";
 	}
 
 	public String getFormato() {
@@ -56,6 +30,14 @@ public class Imagem implements Geravel {
 		this.formato = formato;
 	}
 
+	public String getDescricao() {
+		return descricao;
+	}
+
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
+
 	public LocalDateTime getDataCriacao() {
 		return dataCriacao;
 	}
@@ -63,7 +45,4 @@ public class Imagem implements Geravel {
 	public void setDataCriacao(LocalDateTime dataCriacao) {
 		this.dataCriacao = dataCriacao;
 	}
-	
-	
-	
 }
