@@ -1,49 +1,3 @@
-import java.util.ArrayList;
-
-public class Projeto extends Item{
-	private ArrayList<Chat> chatsProjeto;
-
-	@Override
-	void criar() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	void excluir() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	void renomear() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	public ArrayList<Chat> getChatProjeto() {
-		return chatsProjeto;
-	}
-
-	public void setChatProjeto(ArrayList<Chat> chatsProjeto) {
-		this.chatsProjeto = chatsProjeto;
-	}
-	
-	public void adicionarChat(Chat novoChat) {
-	}
-	
-	public void removerChat(Chat chat) {
-	}
-	
-
-	public  ArrayList<Chat> listarChats() {
-		return this.chatsProjeto;
-	}
-
-
-	// Modificações
-	import java.util.ArrayList;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
@@ -70,20 +24,42 @@ public class Projeto extends Item {
 		this.nome = novoNome;
 	}
 
-	void adicionarChat(Chat chat) {
-		if (!chats.contains(chat)) {
-			chats.add(chat);
-		}
+	public ArrayList<Chat> getChats() {
+		return chats;
 	}
 
-	void removerChat(Chat chat) {
+	public void setChats(ArrayList<Chat> chats) {
+		this.chats = chats;
+	}
+
+	public void adicionarChat(Chat chat) {
+	    if (chat != null && !chats.contains(chat)) {
+	        chats.add(chat);
+	        System.out.println("Chat adicionado!");
+	    }
+	}
+
+	public void removerChat(Chat chat) {
 		chats.remove(chat);
 	}
 
-	ArrayList<Chat> listarChats() {
+	public ArrayList<Chat> listarChats() {
 		return chats;
 	}
-}
+	
+	public void pesquisarChat(String nome) {
+	    boolean encontrado = false;
 
+	    for (Chat chat : chats) {
+	        if (chat.getNome().equalsIgnoreCase(nome)) {
+	            System.out.println("Chat encontrado: "
+	                    + chat.getNome());
+	            encontrado = true;
+	        }
+	    }
 
+	    if (!encontrado) {
+	        System.out.println("Chat não encontrado.");
+	    }
+	}
 }
